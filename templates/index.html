@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dist-O-Meter • Fortuna</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="bg-grad"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">◻︎</div>
+      <h1>Dist-O-Meter</h1>
+    </div>
+    <div class="tag">
+      {% if model_loaded %}
+        <span class="badge ok">model_fortuna.json loaded</span>
+      {% else %}
+        <span class="badge warn">using default θ0=0, θ1=1</span>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card card--big">
+      <h2 class="card-title">Estimate distance</h2>
+      <p class="card-sub">Enter your two grid counts and the meters you walked.</p>
+
+      <form method="post" class="form-grid">
+        <label class="field">
+          <span class="field-label">k1 (squares before)</span>
+          <input class="input" name="k1" type="number" step="0.1" required placeholder="e.g. 12.0">
+        </label>
+
+        <label class="field">
+          <span class="field-label">k2 (squares after)</span>
+          <input class="input" name="k2" type="number" step="0.1" required placeholder="e.g. 15.0">
+        </label>
+
+        <label class="field">
+          <span class="field-label">step_m (meters walked)</span>
+          <input class="input" name="step_m" type="number" step="0.01" required placeholder="e.g. 5.00">
+        </label>
+
+        <button class="btn btn-primary" type="submit">Estimate</button>
+      </form>
+
+      {% if yhat is not none %}
+        <div class="result">
+          <div class="result-label">Estimated distance</div>
+          <div class="result-value">{{ "%.2f"|format(yhat) }} m</div>
+        </div>
+      {% else %}
+        <div class="result result--empty">
+          <div class="result-label">Estimated distance</div>
+          <div class="result-placeholder">—</div>
+        </div>
+      {% endif %}
+    </section>
+
+    <aside class="card tips">
+      <h3 class="card-title">How to measure</h3>
+      <ul class="list">
+        <li>Look through the grid and count squares covering the object (<strong>k1</strong>).</li>
+        <li>Walk a known distance forward (e.g., 5–10 m), then count again (<strong>k2</strong>).</li>
+        <li>Enter the meters you walked in <strong>step_m</strong>.</li>
+      </ul>
+      <div class="note">
+        <strong>Tip:</strong> Forward walk → k2 should be greater than k1. If you walk back, k2 should be smaller.
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-left">Fortuna φ-model · in-house · offline</div>
+    <div class="foot-right">© {{ 2025 }}</div>
+  </footer>
+</body>
+</html>
